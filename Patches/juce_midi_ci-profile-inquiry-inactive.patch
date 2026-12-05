@@ -1,6 +1,8 @@
+diff --git a/JuceLibraryCode/modules/juce_midi_ci/ci/juce_CIProfileStates.cpp b/JuceLibraryCode/modules/juce_midi_ci/ci/juce_CIProfileStates.cpp
+index 5e83254..ecd4807 100644
 --- a/JuceLibraryCode/modules/juce_midi_ci/ci/juce_CIProfileStates.cpp
 +++ b/JuceLibraryCode/modules/juce_midi_ci/ci/juce_CIProfileStates.cpp
-@@ -61,7 +61,7 @@
+@@ -61,7 +61,7 @@ std::vector<Profile> ChannelProfileStates::getInactive() const
      std::vector<Profile> result;
  
      for (const auto& item : entries)

@@ -1,6 +1,8 @@
+diff --git a/JuceLibraryCode/modules/juce_audio_devices/native/juce_Midi_linux.cpp b/JuceLibraryCode/modules/juce_audio_devices/native/juce_Midi_linux.cpp
+index bab8349..77783f8 100644
 --- a/JuceLibraryCode/modules/juce_audio_devices/native/juce_Midi_linux.cpp
 +++ b/JuceLibraryCode/modules/juce_audio_devices/native/juce_Midi_linux.cpp
-@@ -543,8 +543,11 @@
+@@ -543,8 +543,11 @@ struct AlsaMidiHelpers
              snd_seq_nonblock (handle, SND_SEQ_NONBLOCK);
              snd_seq_set_client_name (handle, getAlsaMidiName().toRawUTF8());
  
@@ -13,10 +15,10 @@
  
              return rawToUniquePtr (new Client (l, handle));
          }
-@@ -1046,16 +1049,11 @@
- 
-         bool send (ump::Iterator b, ump::Iterator e) override
+@@ -1054,16 +1057,11 @@ struct AlsaMidiHelpers
          {
+             const auto lock = port->lock();
+ 
 -            if (snd_seq_ump_event_output_direct != nullptr && port->getMidiVersion() != SND_SEQ_CLIENT_LEGACY_MIDI)
 -            {
 -                for (const auto& v : makeRange (b, e))

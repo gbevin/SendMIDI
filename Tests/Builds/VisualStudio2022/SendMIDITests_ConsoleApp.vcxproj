@@ -313,6 +313,9 @@
     <ClCompile Include="..\..\..\JuceLibraryCode\modules\juce_audio_devices\midi_io\ump\juce_UMPBlock.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
+    <ClCompile Include="..\..\..\JuceLibraryCode\modules\juce_audio_devices\midi_io\ump\juce_UMPEndpoint.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="..\..\..\JuceLibraryCode\modules\juce_audio_devices\midi_io\ump\juce_UMPEndpointId.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -337,6 +340,9 @@
     <ClCompile Include="..\..\..\JuceLibraryCode\modules\juce_audio_devices\midi_io\ump\juce_UMPSession.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
+    <ClCompile Include="..\..\..\JuceLibraryCode\modules\juce_audio_devices\midi_io\ump\juce_UMPStaticDeviceInfo.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="..\..\..\JuceLibraryCode\modules\juce_audio_devices\midi_io\ump\juce_UMPVirtualEndpoint.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -347,6 +353,9 @@
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="..\..\..\JuceLibraryCode\modules\juce_audio_devices\midi_io\juce_MidiMessageCollector.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\JuceLibraryCode\modules\juce_audio_devices\midi_io\juce_ScheduledEventThread_test.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="..\..\..\JuceLibraryCode\modules\juce_audio_devices\midi_io\juce_WaitFreeListeners.cpp">
@@ -880,6 +889,9 @@
     <ClCompile Include="..\..\..\JuceLibraryCode\modules\juce_core\threads\juce_ThreadPool.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
+    <ClCompile Include="..\..\..\JuceLibraryCode\modules\juce_core\threads\juce_ThreadPoolJob.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="..\..\..\JuceLibraryCode\modules\juce_core\threads\juce_TimeSliceThread.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -1309,9 +1321,11 @@
     <ClInclude Include="..\..\..\JuceLibraryCode\modules\juce_core\containers\juce_SparseSet.h"/>
     <ClInclude Include="..\..\..\JuceLibraryCode\modules\juce_core\containers\juce_Variant.h"/>
     <ClInclude Include="..\..\..\JuceLibraryCode\modules\juce_core\detail\juce_CallbackListenerList.h"/>
+    <ClInclude Include="..\..\..\JuceLibraryCode\modules\juce_core\detail\juce_FunctionPointerDestructor.h"/>
     <ClInclude Include="..\..\..\JuceLibraryCode\modules\juce_core\detail\juce_IncrementRef.h"/>
     <ClInclude Include="..\..\..\JuceLibraryCode\modules\juce_core\detail\juce_LruCache.h"/>
     <ClInclude Include="..\..\..\JuceLibraryCode\modules\juce_core\detail\juce_NativeFileHandle.h"/>
+    <ClInclude Include="..\..\..\JuceLibraryCode\modules\juce_core\detail\juce_ThreadPoolLambdaJob.h"/>
     <ClInclude Include="..\..\..\JuceLibraryCode\modules\juce_core\files\juce_AndroidDocument.h"/>
     <ClInclude Include="..\..\..\JuceLibraryCode\modules\juce_core\files\juce_common_MimeTypes.h"/>
     <ClInclude Include="..\..\..\JuceLibraryCode\modules\juce_core\files\juce_DirectoryIterator.h"/>
@@ -1425,6 +1439,7 @@
     <ClInclude Include="..\..\..\JuceLibraryCode\modules\juce_core\threads\juce_Thread.h"/>
     <ClInclude Include="..\..\..\JuceLibraryCode\modules\juce_core\threads\juce_ThreadLocalValue.h"/>
     <ClInclude Include="..\..\..\JuceLibraryCode\modules\juce_core\threads\juce_ThreadPool.h"/>
+    <ClInclude Include="..\..\..\JuceLibraryCode\modules\juce_core\threads\juce_ThreadPoolJob.h"/>
     <ClInclude Include="..\..\..\JuceLibraryCode\modules\juce_core\threads\juce_TimeSliceThread.h"/>
     <ClInclude Include="..\..\..\JuceLibraryCode\modules\juce_core\threads\juce_WaitableEvent.h"/>
     <ClInclude Include="..\..\..\JuceLibraryCode\modules\juce_core\time\juce_PerformanceCounter.h"/>

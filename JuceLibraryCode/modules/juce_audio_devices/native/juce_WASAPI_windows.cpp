@@ -1586,7 +1586,7 @@ public:
 
             if (inputDeviceActive)
             {
-                if (outputDevice == nullptr)
+                if (! outputDeviceActive)
                 {
                     if (WaitForSingleObject (inputDevice->clientEvent, 1000) == WAIT_TIMEOUT)
                         break;
@@ -1608,7 +1608,7 @@ public:
             {
                 const ScopedTryLock sl (startStopLock);
 
-                if (sl.isLocked() && (loadedFlags & flagStarted) != 0)
+                if (sl.isLocked() && (flags.load (std::memory_order_acquire) & flagStarted) != 0)
                 {
                     callback->audioDeviceIOCallbackWithContext (ins.getArrayOfReadPointers(),
                                                                 numInputBuffers,

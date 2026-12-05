@@ -890,6 +890,11 @@ struct AlsaMidiHelpers
             return midiVersion;
         }
 
+        [[nodiscard]] auto lock()
+        {
+            return ScopedLock { mutex };
+        }
+
     private:
         Port (std::shared_ptr<Client> c,
               int p,
@@ -937,6 +942,7 @@ struct AlsaMidiHelpers
             disconnectCallbacks.call ([&] (auto& c) { c.disconnected(); });
         }
 
+        CriticalSection mutex;
         std::shared_ptr<Client> client;
         int portId = -1; // A negative portId indicates this is a special UMP virtual port
         std::optional<ump::IOKind> direction; // nullopt == bidirectional
@@ -1049,6 +1055,8 @@ struct AlsaMidiHelpers
 
         bool send (ump::Iterator b, ump::Iterator e) override
         {
+            const auto lock = port->lock();
+
             // always send a bytestream: the UMP path combines the controllers of
             // an RPN or NRPN into a single MIDI 2.0 message, which a MIDI 1.0
             // receiver cannot decode, so those messages are lost
@@ -1060,6 +1068,7 @@ struct AlsaMidiHelpers
 
         ump::EndpointId getEndpointId() const override
         {
+            const auto lock = port->lock();
             return port->getId();
         }
 

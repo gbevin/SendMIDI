@@ -26,7 +26,8 @@ jobs:
       matrix:
         include:
           - { os: macos-latest,   name: macOS }
-          - { os: ubuntu-latest,  name: Linux }
+          # the end-to-end tests run in an Ubuntu 24.04 guest, which can't load binaries built on a newer Ubuntu
+          - { os: ubuntu-24.04,   name: Linux }
           - { os: windows-latest, name: Windows }
 
     steps:
@@ -205,7 +206,8 @@ jobs:
   # surface here -- this is the configuration that reported issue #61.
   linux-i686:
     name: Linux i686
-    runs-on: ubuntu-latest
+    # Ubuntu 26.04's Valgrind uses instructions that its own i686 emulation can't run
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v5
